@@ -1,0 +1,377 @@
+{
+  "dataset_id": "lumark.quant.us-eu-uk-quant-rules.v1",
+  "title": "United States, European Union & United Kingdom Quantitative Trading Compliance Rules (Equities, Options, Global Futures, SSR 2025, Clock Sync, DORA, Transaction Taxes & U.S. Tax Safe Harbors)",
+  "jurisdictions": [
+    "United States (SEC / FINRA / CFTC / IRS)",
+    "United Kingdom (FCA / HMRC)",
+    "European Union (ESMA / NCAs / France FTT)",
+    "Global Derivatives Venues (CME / Eurex / ICE / LME)"
+  ],
+  "publisher": "Lumark Advisory | 灼铭咨询",
+  "defaults": {
+    "source_verified_date": "2026-12-06",
+    "repo_rechecked_date": "2026-12-18",
+    "canonical_guide_urls": [
+      "https://lumarkadvisory.com/en/insights/qntgl-00-global-multi-asset-quant-compliance-master-guide/"
+    ]
+  },
+  "inheritance_policy": "Every rule object directly declares source_verified_date, canonical_guide_urls, direct_obligor, and legal_status. If extended downstream, entry-level fields override defaults; missing metadata must be surfaced as 'review_required'.",
+  "us_equities_and_options": [
+    {
+      "rule_id": "us_form_13f_threshold",
+      "title": "SEC Form 13F Institutional Investment Manager Reporting",
+      "legal_status": "statutory",
+      "direct_obligor": "Institutional investment managers exercising investment discretion over Section 13(f) securities",
+      "numeric_thresholds": {
+        "discretionary_13f_long_fair_market_value_min_inclusive_usd": 100000000,
+        "filing_deadline_calendar_days_after_quarter_end": 45,
+        "mandatory_filings_triggered_count": 4
+      },
+      "key_mechanics": "Triggered if aggregate fair market value of Section 13(f) long holdings reaches >= USD 100,000,000 on the LAST TRADING DAY OF ANY CALENDAR MONTH (not solely Dec 31). Short positions do not offset longs. Triggers Q4 initial filing plus Q1-Q3 of the following year. 2026 Q4 due date rolls forward from Sunday 2027-02-14 and Presidents' Day 2027-02-15 to 2027-02-16.",
+      "upcoming_deadline": "2027-02-16",
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-01-us-equities-options-reg-sho-13h-15c3-5-dealer-rules/",
+        "https://lumarkadvisory.com/zh/insights/qntgl-01-us-equities-options-reg-sho-13h-15c3-5-dealer-rules/"
+      ]
+    },
+    {
+      "rule_id": "us_rule_13h1_large_trader",
+      "title": "SEC Rule 13h-1 / Form 13H Large Trader Identification",
+      "legal_status": "agency_regulation",
+      "direct_obligor": "Person exercising investment discretion over accounts executing qualifying NMS transactions (obtains LTID and discloses to registered broker-dealers)",
+      "counting_basis": "Gross UNNETTED buys + sells across all discretionary accounts (excluding stock legs resulting from option exercise or assignment). For EQUITY OPTIONS (SEC 34-76322 & Large Trader FAQ 1.3): share volume MUST still be calculated as contracts x applicable contract multiplier (e.g., 20,000 contracts x 100 shares = 2,000,000 shares hits the daily share trigger even if USD 1/share premium equals only USD 2M < USD 20M), while FMV may use actual premium paid/received (never strike price). For INDEX OPTIONS: share volume is NOT calculated; count transaction FMV only.",
+      "logic": "OR",
+      "numeric_thresholds": {
+        "single_day_shares_min_inclusive": 2000000,
+        "single_day_fair_market_value_min_inclusive_usd": 20000000,
+        "calendar_month_shares_min_inclusive": 20000000,
+        "calendar_month_fair_market_value_min_inclusive_usd": 200000000
+      },
+      "amendment_note": "Quarterly Form 13H-Q is triggered strictly when information in the prior filing becomes inaccurate (not a blanket quarterly filing mandate when unchanged).",
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-01-us-equities-options-reg-sho-13h-15c3-5-dealer-rules/"
+      ]
+    },
+    {
+      "rule_id": "us_schedule_13d_13g_modernized",
+      "title": "SEC Schedule 13D & Modernized Schedule 13G Beneficial Ownership Reporting",
+      "legal_status": "agency_regulation",
+      "direct_obligor": "Beneficial owners of > 5% of a covered class of Section 12 registered voting equity securities",
+      "effective_date": "2024-09-30",
+      "numeric_thresholds": {
+        "beneficial_ownership_trigger_pct_exclusive": 5.0,
+        "schedule_13d_initial_business_days": 5,
+        "schedule_13d_material_amendment_business_days": 2,
+        "schedule_13g_quarterly_material_amendment_calendar_days_post_quarter_end": 45,
+        "schedule_13g_qii_over_10_pct_or_strictly_over_5pp_change_post_month_end_business_days": 5,
+        "schedule_13g_passive_investor_event_amendment_business_days": 2,
+        "schedule_13g_accelerated_subsequent_change_threshold_percentage_points_exclusive": 5.0
+      },
+      "boundary_counterexample": "Scoped strictly to the Rule 13d-2(c)/(d) accelerated >5 percentage-point amendment rule (QII measured at month-end -> 5 business days; Passive measured upon event -> 2 business days): moving 12.0% -> 17.0% (+5.0 pp) does NOT trigger that accelerated >5pp rule, whereas 12.0% -> 17.1% (+5.1 pp) triggers that accelerated test. In BOTH cases, filers must separately evaluate quarterly material-change amendment obligations (due within 45 calendar days after quarter-end) and applicable statutory exceptions (e.g., percentage shifts resulting solely from a change in the issuer's aggregate outstanding shares).",
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-01-us-equities-options-reg-sho-13h-15c3-5-dealer-rules/"
+      ]
+    },
+    {
+      "rule_id": "us_reg_sho_and_34_106971_relief",
+      "title": "SEC Regulation SHO (Locate, Circuit Breaker, Close-Out) & Extended-Hours Temporary Relief 34-106971",
+      "legal_status": "agency_regulation",
+      "direct_obligor": "Rule 200(f) ITU & Rule 203(b)(1) locate bind registered broker-dealers; Rule 204 close-out binds Clearing Agency Participants (passed through contractually via PB/DMA agreements)",
+      "numeric_thresholds": {
+        "settlement_cycle_business_days": 1,
+        "rule_201_circuit_breaker_drop_pct_min_inclusive": 10.0,
+        "rule_204_short_sale_ftd_closeout_settlement_days": 2,
+        "rule_204_long_sale_or_bfmm_ftd_closeout_settlement_days": 4
+      },
+      "critical_distinctions": [
+        "Rule 200(f) Independent Trading Unit (ITU) aggregation is available ONLY to registered broker-dealers with a Written Plan of Organization—NOT directly to unregistered hedge funds.",
+        "SEC Temporary Order 34-106971 (2026-11-23 through 2027-11-23) waives broker-dealer Rule 203(b)(1) locate outside 09:30-16:00 ET, but does NOT waive Rule 204 close-out obligations or Prime Broker contractual locate covenants.",
+        "Intraday locate reuse (Reg SHO FAQ 4.4) is restricted to non-HTB, non-threshold securities and requires buy-to-cover plus affirmative confirmation from the original locate source.",
+        "Rule 204(b) pre-borrow penalty includes a narrow broker-dealer certification exception when properly documented."
+      ],
+      "upcoming_deadline": "2027-11-23",
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-01-us-equities-options-reg-sho-13h-15c3-5-dealer-rules/"
+      ]
+    },
+    {
+      "rule_id": "us_rule_15c3_5_and_finra_2360",
+      "title": "SEC Rule 15c3-5 Market Access & FINRA Rule 2360 Options Position/Exercise/LOPR Limits",
+      "legal_status": "agency_regulation",
+      "direct_obligor": "SEC Rule 15c3-5 binds registered broker-dealers with market access (exclusive pre-trade risk control); FINRA Rule 2360 binds FINRA members and is flowed through to clients",
+      "numeric_thresholds": {
+        "finra_2360_exercise_limit_rolling_business_days": 5,
+        "finra_2360_lopr_threshold_contracts": 200,
+        "finra_2360_lopr_reporting_deadline_business_days": 1
+      },
+      "scope_notes": "Under FINRA Rule 2360, standardized listed equity options and conventional OTC / FLEX options have separate position limits with NO cross-aggregation between standardized and conventional buckets; LOPR >= 200 contracts on the same side of the market is reported T+1 by product category and governing rule.",
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-01-us-equities-options-reg-sho-13h-15c3-5-dealer-rules/"
+      ]
+    },
+    {
+      "rule_id": "us_sec_2024_dealer_rule_vacated",
+      "title": "Status Marker: SEC 2024 Dealer Rule (Vacated — Reverts to Exchange Act § 3(a)(5))",
+      "legal_status": "vacated",
+      "direct_obligor": "Proprietary trading firms evaluating traditional Exchange Act § 3(a)(5) dealer vs. trader boundaries (and § 3(a)(4) broker boundaries when executing for others)",
+      "status_note": "Vacated by U.S. federal district court on 2024-11-21; SEC voluntarily dismissed its appeal in 2025-02. Trading proprietary capital in secondary markets does not by itself establish the trader exception; firms must still assess whether activity constitutes a regular dealer business.",
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-01-us-equities-options-reg-sho-13h-15c3-5-dealer-rules/",
+        "https://lumarkadvisory.com/en/insights/qntgl-05-global-quant-tax-871m-864b2-safe-harbor-prop-vs-fund/"
+      ]
+    },
+    {
+      "rule_id": "us_rule_13f2_form_sho_deferred",
+      "title": "Status Marker: SEC Rule 13f-2 / Form SHO Short Position Reporting (Current Enacted Deferred Baseline: 2028)",
+      "legal_status": "deferred",
+      "direct_obligor": "Institutional investment managers meeting Form SHO thresholds upon deferred compliance start",
+      "status_note": "Current enacted baseline: compliance start deferred to 2028-01 with initial Form SHO filing due 2028-02-14 (distinct from CAT BFMMFlag). Monitor the separate SEC 2026-12-11 rescission proposal (us_sec_s7_2026_43_form_sho_rescission_proposal).",
+      "upcoming_deadline": "2028-02-14",
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-01-us-equities-options-reg-sho-13h-15c3-5-dealer-rules/"
+      ]
+    },
+    {
+      "rule_id": "us_sec_s7_2026_43_form_sho_rescission_proposal",
+      "title": "SEC Proposal S7-2026-43 (Release No. 34-107135): Proposed Rule 13f-2 Amendments & Form SHO Rescission (Consultation Draft — NOT Enacted)",
+      "legal_status": "draft_consultation",
+      "direct_obligor": "Proposed shift from institutional managers (Form SHO) to RNSA-member broker-dealers reporting twice-monthly aggregated short positions; monitor only until final SEC rule",
+      "proposal_dates": {
+        "sec_proposal_release_date": "2026-12-11",
+        "federal_register_publication_date": "2026-12-17",
+        "public_comment_deadline": "2027-02-16"
+      },
+      "status_note": "Consultation proposal only as of 2026-12-18 (published after the 2026-12-06 website baseline). 2027-02-16 is strictly the 60-day public COMMENT DEADLINE, NOT a rule effective date. Re-check final SEC action before altering 2028-02-14 baseline plans.",
+      "source_verified_date": "2026-12-06",
+      "repo_rechecked_date": "2026-12-18",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-01-us-equities-options-reg-sho-13h-15c3-5-dealer-rules/"
+      ]
+    }
+  ],
+  "global_futures_cme_eurex_cftc_lme": [
+    {
+      "rule_id": "cme_rule_575_and_534",
+      "title": "CME Rule 575 (Disruptive Practices incl. Reckless Runaway Algos) & Rule 534 (Wash Trades)",
+      "legal_status": "exchange_rule",
+      "direct_obligor": "All market participants, operators, Tag 50 traders, and clearing/executing members accessing CME Globex",
+      "critical_distinctions": [
+        "Rule 575.A / 575.B / 575.C.1 require intent (e.g., spoofing), whereas Rule 575.C.2 (reckless disregard for exchange systems) and Rule 575.D (reckless disregard for orderly execution) cover BOTH actionable and non-actionable messages—runaway algo message storms MUST enter Rule 575.C.2/D incident review even with zero spoofing intent.",
+        "Under Rule 534, enabling CME Self-Match Prevention (SMP) is a helpful technical control but is NOT an absolute safe harbor if intent to negate market risk or pre-arrangement exists."
+      ],
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-02-global-futures-cme-rule-575-spoofing-cftc-limits-otr/"
+      ]
+    },
+    {
+      "rule_id": "cme_mep_and_emt_messaging_controls",
+      "title": "CME Messaging Efficiency Program (MEP 2024 Revised) & Excessive Messaging Thresholds (EMT)",
+      "legal_status": "exchange_rule",
+      "direct_obligor": "Globex Firm IDs, clearing members, and algorithmic trading sessions",
+      "numeric_thresholds": {
+        "mep_daily_waivers_per_firm_product_group_month": 1,
+        "mep_standard_surcharge_per_unwaived_breach_day_usd": 1000,
+        "mep_severe_ratio_tracking_multiple_exclusive": 6,
+        "emt_session_raw_msgs_daily_exclusive": 1000000,
+        "emt_session_ratio_exclusive": 500,
+        "emt_firm_raw_msgs_daily_exclusive": 10000000,
+        "emt_firm_ratio_exclusive": 500,
+        "emt_sofr_ss_raw_msgs_daily_exclusive": 5000000,
+        "emt_sofr_ss_ratio_exclusive": 50,
+        "emt_sofr_ss_mods_per_second_exclusive": 2000
+      },
+      "scope_notes": "Under CME MEP 2024 Revised (§§ 7, 10-11, 15-16), raw message volume selects the benchmark tier; firms receive 1 daily waiver per Globex Firm ID x product group x month plus a Monthly Ratio Waiver Test across all trading days. Mass Quote messaging and >6x breaches are tracked separately. Any automated MEP estimator missing full raw message/volume inputs MUST halt with 'Incomplete Calculation Basis' rather than outputting zero surcharge. EMT is a separate 3-tier surveillance framework.",
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-02-global-futures-cme-rule-575-spoofing-cftc-limits-otr/"
+      ]
+    },
+    {
+      "rule_id": "eurex_esu_and_circular_078_26",
+      "title": "Eurex Excessive System Usage (ESU) Retroactive Billing vs. Eurex OTR (TR100) & Circular 078/26",
+      "legal_status": "exchange_rule",
+      "direct_obligor": "Eurex trading participants (passed through to DEA clients)",
+      "numeric_thresholds": {
+        "esu_accidental_breach_day_waivers_per_month": 3,
+        "esu_retroactive_full_month_billing_trigger_breach_day": 4
+      },
+      "key_mechanics": "Eurex ESU tracks participant x product x day x limit category (deduplicated per product/day): 3 accidental breach-day waivers apply per month, and hitting the 4th breach day triggers full-month retroactive per-category fee billing. ESU is strictly decoupled from Eurex OTR (TR100). Eurex Circular 078/26 introduces updated product-specific ESU factors effective 2027-01-01.",
+      "upcoming_deadline": "2027-01-01",
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-02-global-futures-cme-rule-575-spoofing-cftc-limits-otr/"
+      ]
+    },
+    {
+      "rule_id": "cftc_part150_ocr_and_lme_delivery_rules",
+      "title": "CFTC Part 150 Position Limits, OCR Obligor Split (102A/102B/102S/40) & LME / Delivery Denominators",
+      "legal_status": "agency_regulation",
+      "direct_obligor": "Split strictly: Form 102A -> reporting firms (§ 17.01(a)); Form 102B -> clearing members (§ 17.01(b)); Form 102S -> Part 20 clearing members / qualifying swap dealers (§§ 20.1, 20.5); Form 40 -> trader upon CFTC Special Call (§ 18.04)",
+      "numeric_thresholds": {
+        "cftc_part150_core_referenced_physical_contracts_count": 25,
+        "cftc_letter_25_21_notice_filing_upon_request_business_days": 5
+      },
+      "critical_distinctions": [
+        "CFTC Part 150 covers 25 core referenced physical commodity contracts (Brent crude is NOT automatically included); Independent Account Controller (IAC) aggregation exemption excludes physical-delivery spot month; under CFTC Letter No. 25-21 conditional relief, a market participant relying on relief is not required to submit proactive notices unless requested by CFTC staff or an exchange, in which case the participant must file the requested notice within 5 business days of receiving the request (extendable as permitted by staff).",
+        "Cross-venue delivery mechanics must be registered per contract: ICE WTI is cash-settled whereas NYMEX Ch. 200 physical WTI delivery notice occurs AFTER Last Trading Day (LTD).",
+        "Under LME Notice 26/049 & 26/150, Tom-Next limits benchmark against Live Warrants and Front-Month limits benchmark against Total Available Stock—NEVER open interest."
+      ],
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-02-global-futures-cme-rule-575-spoofing-cftc-limits-otr/"
+      ]
+    }
+  ],
+  "eu_uk_dual_track_and_transaction_taxes": [
+    {
+      "rule_id": "uk_ssr_2025_and_mm_renotification",
+      "title": "UK Short Selling Regulations 2025 (SI 2025/29) & FCA PS26/5 Divergence From EU SSR",
+      "legal_status": "agency_regulation",
+      "direct_obligor": "Net short position holders (all natural/legal persons globally holding UK RSL shares) and market-maker exemption applicants",
+      "effective_dates": {
+        "phase_1_uk_ssr_2025_live": "2026-07-13",
+        "phase_2_ess_bulk_csv": "2026-11-30",
+        "existing_market_maker_renotification_deadline": "2027-01-15",
+        "transition_period_end": "2027-01-29"
+      },
+      "numeric_thresholds": {
+        "net_short_private_notification_min_inclusive_pct": 0.2,
+        "incremental_band_step_pct": 0.1,
+        "filing_deadline_next_uk_business_day_local_time": "23:59",
+        "ansp_public_aggregation_publish_time_t_plus_2_uk": "12:00"
+      },
+      "crossing_directions": ["upward", "downward", "new_to_rsl_zero_trade"],
+      "requires_prior_band_comparison": true,
+      "key_mechanics": "Uses a POSITIVE machine-readable Reportable Shares List (RSL)—including a zero-trade reporting trigger if an issuer newly joins the RSL while a holder already holds >= 0.2%. Positions are reconstructed at UK business-day midnight (00:00) including executed-but-unsettled trades. BOTH upward AND downward crossings across 0.2% and every 0.1% band trigger private FCA reporting (e.g., falling 0.31% -> 0.29% or 0.22% -> 0.18% MUST be reported; a single day's position alone cannot prove non-reportability without comparing the prior relevant position/band). Individual 0.5% public disclosure is abolished in favor of anonymized Aggregate Net Short Positions (ANSP) published at noon T+2. UK sovereign debt and sovereign CDS are exempted. Transaction-level pre-trade locate/cover (FCA SSR 3) still applies even if EOD net short is zero.",
+      "upcoming_deadline": "2027-01-15",
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-03-eu-uk-quant-ssr-2025-divergence-mifid-rts6-dora/",
+        "https://lumarkadvisory.com/zh/insights/qntgl-03-eu-uk-quant-ssr-2025-divergence-mifid-rts6-dora/"
+      ]
+    },
+    {
+      "rule_id": "eu_ssr_236_2012",
+      "title": "EU Short Selling Regulation (Reg. (EU) 236/2012) — Negative List & Individual Public Disclosure",
+      "legal_status": "statutory",
+      "direct_obligor": "Net short position holders globally in EU in-scope shares and EU sovereign debt/CDS",
+      "numeric_thresholds": {
+        "private_nca_notification_min_inclusive_pct": 0.1,
+        "individual_public_disclosure_min_inclusive_pct": 0.5,
+        "incremental_band_step_pct": 0.1,
+        "filing_deadline_t_plus_1_nca_local_time": "15:30"
+      },
+      "crossing_directions": ["upward", "downward"],
+      "requires_prior_band_comparison": true,
+      "key_mechanics": "Uses a NEGATIVE list (ESMA Exempted Shares). Retains >= 0.1% private NCA notification and >= 0.5% individual public disclosure by 15:30 T+1 in the relevant NCA's Member State time. BOTH upward AND downward crossings trigger reporting—separately evaluate private NCA band transitions AND public disclosure exit (e.g., falling 0.51% -> 0.49% triggers public disclosure exit; falling 0.31% -> 0.29% triggers private NCA filing; same-day holding alone cannot rule out reporting). EU sovereign debt/CDS remain in scope, and Art. 12 transaction-level cover applies.",
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-03-eu-uk-quant-ssr-2025-divergence-mifid-rts6-dora/"
+      ]
+    },
+    {
+      "rule_id": "eu_clock_sync_rts6_and_dora",
+      "title": "EU MiFIR Clock Sync ((EU) 2026/1763), MiFID II RTS 6 & EU DORA RoI Boundaries",
+      "legal_status": "statutory",
+      "direct_obligor": "Clock Sync & RTS 6 bind EU trading venues and venue members/investment firms (passed through via DEA Arts. 19-22); EU DORA (eff. 2025-01-17, Arts. 2 & 28) binds regulated EU financial entities",
+      "numeric_thresholds": {
+        "hft_venue_member_max_utc_divergence_microseconds": 100,
+        "hft_venue_member_max_granularity_nanoseconds": 100
+      },
+      "critical_distinctions": [
+        "Under MiFIR Art. 22c, (EU) 2025/1155, and (EU) 2026/1763 Annex III, HFT venue members must independently satisfy BOTH <= 100 us max UTC divergence AND <= 0.1 us (100 ns) granularity (ordinary members are tiered by activity; venues sit on a separate table; GNSS/PTP is an implementation option).",
+        "RTS 6 governance separates roles: Risk drafts self-assessment, Internal Audit reviews, Senior Management approves (Art. 9); Kill Switch cancels all or selected unexecuted orders (Art. 12).",
+        "EU DORA Template B_05.02 Register of Information (RoI) binds regulated EU financial entities (including intragroup/subcontracting ICT); an unregulated offshore DEA fund does NOT inherit its EU broker's statutory RoI filing duty."
+      ],
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-03-eu-uk-quant-ssr-2025-divergence-mifid-rts6-dora/"
+      ]
+    },
+    {
+      "rule_id": "eu_french_ftt_and_uk_sdrt",
+      "title": "French 0.4% FTT & UK 0.5% SDRT (FA 1986 s. 89C 3-Year Listing Relief & s. 88A)",
+      "legal_status": "statutory",
+      "direct_obligor": "Investment service providers / custodians / legal purchasers on covered French and UK equity acquisitions",
+      "numeric_thresholds": {
+        "french_ftt_rate_pct": 0.4,
+        "uk_sdrt_standard_rate_pct": 0.5,
+        "uk_s89c_listing_relief_years": 3
+      },
+      "key_mechanics": "French FTT (BOI-TCA-FIN-10-30 para 137) is computed per individual client (plus separate own account) x ISIN x settlement period with NO cross-client offset, rounding average buy price UP to the nearest euro cent (market-making exemption under CGI art. 235 ter ZD II 3°). UK SDRT screens FA 1986 s. 89C 3-year relief for shares first listed on a UK regulated market on or after 2025-11-27, checks s. 88A eligibility at the LEGAL PURCHASER level (internal sub-account splits are ineffective), and distinguishes CREST TSO (STSM133040) from TSS (STSM133050).",
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-03-eu-uk-quant-ssr-2025-divergence-mifid-rts6-dora/"
+      ]
+    }
+  ],
+  "us_tax_and_licensing_boundaries": [
+    {
+      "rule_id": "us_irc_871m_and_notice_2026_61",
+      "title": "U.S. IRC § 871(m) Dividend Equivalent Withholding, IRS Notice 2026-61 Issuance-Date Anchor & Qualified Index Cumulative Test",
+      "legal_status": "statutory",
+      "direct_obligor": "Withholding agents (Prime Brokers / Swap Dealers); economic tax cost & gross-up allocation governed by executed ISDA Master Agreement, Schedule, Confirmation & ISDA 2015 Section 871(m) Protocol",
+      "numeric_thresholds": {
+        "default_withholding_rate_pct": 30.0,
+        "simple_contract_post_transition_delta_min_inclusive": 0.8,
+        "qualified_index_min_components": 25,
+        "qualified_index_max_short_pct_of_long_value": 5.0,
+        "qualified_index_max_single_component_pct": 15.0,
+        "qualified_index_max_top_five_pct": 40.0,
+        "qualified_index_max_dividend_yield_sp500_multiple": 1.5,
+        "qualified_index_foreign_exchange_us_underlying_max_pct_exclusive": 50.0,
+        "qualified_index_special_path_max_us_equity_pct_inclusive": 10.0
+      },
+      "key_mechanics": "Tax applies strictly to taxable U.S. equity dividend equivalents (NOT notional principal). IRS Notice 2026-61 (Section III) extends non-Delta-One (0.8 <= delta < 1.0 simple & Substantial Equivalence complex) and QDD transitional relief through 2028-12-31 anchored to TRANSACTION ISSUANCE DATE (post-2028 amendments must be tested under general IRC § 1001 deemed re-issuance; 26 CFR § 1.1001-3 applies specifically to debt instruments). Standard Path Qualified Index test (26 CFR § 1.871-15(l)(3)) requires ALL six criteria (i)-(vi) cumulatively (AND) PLUS either (vii)(A) futures/options on an SEC-registered national securities exchange or CFTC-designated DCM (where NO <50% U.S.-weight cap applies) OR (vii)(B) a qualified foreign exchange / CFTC staff no-action venue (where strictly < 50% weighting in referenced component underlying securities applies, so 60% FAILS under (vii)(B) even with listed contracts). Determine U.S. federal entity classification FIRST: foreign corporations file Form W-8BEN-E, whereas tax-transparent Cayman ELPs file Form W-8IMY + withholding statement + underlying partner forms for partner-by-partner treaty allocation.",
+      "upcoming_deadline": "2028-12-31",
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-05-global-quant-tax-871m-864b2-safe-harbor-prop-vs-fund/",
+        "https://lumarkadvisory.com/zh/insights/qntgl-05-global-quant-tax-871m-864b2-safe-harbor-prop-vs-fund/"
+      ]
+    },
+    {
+      "rule_id": "us_irc_864b2_three_step_waterfall",
+      "title": "U.S. IRC § 864(b)(2) Trading Safe Harbor & § 864(c) / § 865 Three-Step ECI Waterfall",
+      "legal_status": "statutory",
+      "direct_obligor": "Non-U.S. funds and proprietary trading entities operating with U.S. discretionary managers or U.S. offices",
+      "three_step_waterfall": [
+        "Step 1: Isolate the specific non-safe-harbor activity (e.g., direct U.S. loan origination, underwriting, dealer inventory)—crossing § 864(b)(2) does NOT automatically convert global profits into ECI.",
+        "Step 2: Determine whether that specific activity rises to a continuous, regular, substantial U.S. Trade or Business (USTB).",
+        "Step 3: Perform item-by-item sourcing under IRC § 865 FIRST (never assume foreign source solely from foreign exchange listing), evaluate § 864(c)(4) first for foreign-source stock gains, and apply 26 CFR § 1.864-4(c)(2)(iii) (express corporate-stock exclusion under general asset-use test) vs (c)(5) (active financing rules) on the U.S.-source branch. Still enforce entity-level corporate blocker ring-fencing to prevent Form 1120-F audit and Treas. Reg. § 1.882-5 interest-allocation exposure."
+      ],
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-05-global-quant-tax-871m-864b2-safe-harbor-prop-vs-fund/"
+      ]
+    },
+    {
+      "rule_id": "us_iaa_dual_exemptions",
+      "title": "U.S. Investment Advisers Act Exemptions: IAA § 203(b)(3) Foreign Private Adviser vs. § 203(m) Private Fund Adviser",
+      "legal_status": "statutory",
+      "direct_obligor": "Investment advisers with U.S. clients, U.S. private fund investors, or a U.S. place of business (SEC Release No. IA-3222)",
+      "numeric_thresholds": {
+        "iaa_203b3_max_us_clients_and_investors_exclusive": 15,
+        "iaa_203b3_max_us_attributable_aum_exclusive_usd": 25000000,
+        "iaa_203m_max_private_fund_raum_exclusive_usd": 150000000
+      },
+      "critical_distinctions": [
+        "IAA § 203(b)(3) Foreign Private Adviser Exemption (<15 U.S. clients/investors, <USD 25M U.S.-attributable AUM, no U.S. place of business, no public holding out, no RIC/BDC): generally exempt from BOTH SEC RIA registration AND short-form Form ADV.",
+        "IAA § 203(m) / 17 CFR § 275.203(m)-1 Private Fund Adviser Exemption cannot be judged on '<USD 150M' alone—branch strictly by principal office and place of business: (a) U.S. principal office must advise SOLELY qualifying private funds with < USD 150M total private-fund RAUM; (b) non-U.S. principal office must have NO U.S. clients other than qualifying private funds AND manage < USD 150M in qualifying private-fund assets from a place of business in the United States. Both trigger Exempt Reporting Adviser (ERA) short-form Form ADV filing.",
+        "Losing § 203(b)(3) or § 203(m) does NOT automatically mandate federal SEC registration—test other exemptions and federal vs. state allocation under IAA § 203A."
+      ],
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-05-global-quant-tax-871m-864b2-safe-harbor-prop-vs-fund/"
+      ]
+    }
+  ]
+}

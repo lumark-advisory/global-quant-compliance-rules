@@ -1,0 +1,378 @@
+{
+  "dataset_id": "lumark.quant.china-domestic-quant-rules.v1",
+  "title": "Chinese Mainland Domestic Quantitative Trading Compliance Rules (Equities, Futures, Private Funds, Alt-Data & Governance)",
+  "jurisdiction": "Chinese Mainland (excluding Hong Kong SAR, China, Macao SAR, China, and Taiwan, China, which apply their respective legal and financial-regulatory frameworks; Stock Connect Northbound links follow dedicated cross-market guidelines)",
+  "publisher": "Lumark Advisory | 灼铭咨询",
+  "language_note": "English-primary machine-readable fields compiled from Chinese-language primary public research guides on lumarkadvisory.com.",
+  "defaults": {
+    "source_verified_date": "2026-12-06",
+    "repo_rechecked_date": "2026-12-18",
+    "canonical_guide_urls": [
+      "https://lumarkadvisory.com/zh/insights/qntcn-00-china-domestic-quant-trading-compliance-master-guide/"
+    ]
+  },
+  "inheritance_policy": "Every rule object directly declares source_verified_date, canonical_guide_urls, direct_obligor, and legal_status. If a consumer adds partial extensions, entry-level fields override defaults; missing source metadata must surface as 'review_required'.",
+  "normative_hierarchy_note": "CSRC Notice [2024] No. 8 (securities) and CSRC Notice [2025] No. 12 (futures) are CSRC normative documents (监管规范性文件), NOT departmental rules (部门规章). By contrast, CSRC Order No. 233 (private fund disclosure, eff. 2026-09-01) and SAMR Order No. 126 (trade secrets, eff. 2026-06-01) are departmental rules. Consultation drafts are tagged draft_consultation and must never be treated as enacted law.",
+  "equities_cb_northbound": {
+    "framework_anchors": [
+      {
+        "rule_id": "cn_eq_framework_hierarchy",
+        "title": "Chinese Mainland Equities Programmatic Trading Regulatory Stack",
+        "legal_status": "regulator_guidance",
+        "direct_obligor": "Executing securities broker-members, direct trading-unit institutions, and programmatic trading investors",
+        "effective_dates": {
+          "csrc_notice_2024_8": "2024-10-08",
+          "sse_szse_bse_implementing_rules": "2025-07-07",
+          "northbound_programmatic_guidelines": "2026-01-12",
+          "northbound_legacy_investor_reporting_deadline_expired": "2026-04-10"
+        },
+        "source_instruments": [
+          "PRC Securities Law Art. 45 (statutory)",
+          "CSRC Notice [2024] No. 8 (normative document, eff. 2024-10-08)",
+          "SSE / SZSE / BSE Programmatic Trading Implementing Rules (eff. 2025-07-07)",
+          "SSE / SZSE Northbound Programmatic Trading Reporting Guidelines & HKEX MSM_004_2026(E) (eff. 2026-01-12; legacy cutoff 2026-04-10 expired)"
+        ],
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-01-china-equities-programmatic-hft-300-20000-northbound-bcan/",
+          "https://lumarkadvisory.com/zh/insights/qntcn-00-china-domestic-quant-trading-compliance-master-guide/"
+        ]
+      },
+      {
+        "rule_id": "cn_sse_equities_five_triggers",
+        "title": "SSE Equities Programmatic Reporting (5 Triggers & Broker-First Gate)",
+        "legal_status": "exchange_rule",
+        "direct_obligor": "Member clients report to executing securities company (member) and await member confirmation before trading; member verifies and forwards to exchange within 5 trading days",
+        "source_instrument": "SSE Notice 上证发〔2023〕144号 & Implementing Rules",
+        "trigger_count": 5,
+        "triggers": [
+          "Automated generation of core order elements and execution timing by computer program",
+          "Peak order + cancellation frequency >= 10 orders/cancellations per second occurring >= 10 times in a single trading day (explicitly includes cancellations)",
+          "30-trading-day average daily traded stock count >= 50 AND annualized turnover >= 30x",
+          "Use of self-developed or customized programmatic trading software",
+          "Other circumstances designated by the exchange"
+        ],
+        "numeric_thresholds": {
+          "orders_plus_cancels_per_second_min_inclusive": 10,
+          "daily_occurrences_min_inclusive": 10,
+          "avg_daily_stocks_30d_min_inclusive": 50,
+          "annualized_turnover_multiple_min_inclusive": 30,
+          "member_forward_to_exchange_max_trading_days": 5,
+          "monthly_material_change_report_window_trading_days": 5
+        },
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-01-china-equities-programmatic-hft-300-20000-northbound-bcan/"
+        ]
+      },
+      {
+        "rule_id": "cn_sse_convertible_bonds_four_triggers",
+        "title": "SSE Convertible Bonds Programmatic Reporting (4 Triggers Only — Distinct From Equities)",
+        "legal_status": "exchange_rule",
+        "direct_obligor": "Member clients report to executing member (member forwards within 3 trading days); direct trading-unit institutions report directly to exchange 3 trading days in advance",
+        "source_instrument": "SSE Notice 上证发〔2021〕15号",
+        "trigger_count": 4,
+        "critical_distinction": "Does NOT contain the equities 50-stock / 30x annualized turnover prong; forward/advance lead time is 3 trading days rather than 5.",
+        "numeric_thresholds": {
+          "member_forward_to_exchange_max_trading_days": 3,
+          "direct_trading_unit_advance_report_min_trading_days": 3
+        },
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-01-china-equities-programmatic-hft-300-20000-northbound-bcan/"
+        ]
+      },
+      {
+        "rule_id": "cn_equities_hft_300_20000_threshold",
+        "title": "Equities & Northbound BCAN High-Frequency Trading (HFT) Threshold",
+        "legal_status": "exchange_rule",
+        "direct_obligor": "Single onshore account holder or single Northbound BCAN investor (routed via broker / Northbound China Connect Exchange Participant)",
+        "counting_scope": "Per single account or single BCAN; SSE and SZSE counted SEPARATELY; includes BOTH order submissions AND cancellations (orders + cancels)",
+        "logic": "OR",
+        "numeric_thresholds": {
+          "peak_orders_plus_cancels_per_second_min_inclusive": 300,
+          "daily_orders_plus_cancels_min_inclusive": 20000,
+          "northbound_participant_forward_max_northbound_trading_days": 5
+        },
+        "do_not_port_warning": "Applies strictly to Chinese Mainland securities exchanges and Stock Connect Northbound; NEVER port 300/sec or 20,000/day into Chinese Mainland domestic futures venues.",
+        "four_tier_regulatory_progression": [
+          "1. Ordinary Programmatic Reporting (pre-trade reporting & confirmation)",
+          "2. HFT Focus Management (enhanced reporting, differentiated fee/testing controls when >= 300/sec OR >= 20,000/day)",
+          "3. Four Abnormal Trading Behaviors (instantaneous order surge, frequent order/cancel, frequent pull-up/push-down, short-term large-volume execution -> focus monitoring -> disciplinary measures)",
+          "4. Market Manipulation (PRC Securities Law Arts. 55 & 192 administrative / Criminal Law Art. 182 criminal — requires full statutory elements, not merely hitting HFT counts)"
+        ],
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-01-china-equities-programmatic-hft-300-20000-northbound-bcan/"
+        ]
+      }
+    ]
+  },
+  "domestic_futures_six_venues": {
+    "covered_venues_counted_separately": [
+      "SHFE (Shanghai Futures Exchange)",
+      "INE (Shanghai International Energy Exchange — listed and regulated separately from SHFE)",
+      "CFFEX (China Financial Futures Exchange)",
+      "DCE (Dalian Commodity Exchange)",
+      "ZCE (Zhengzhou Commodity Exchange)",
+      "GFEX (Guangzhou Futures Exchange)"
+    ],
+    "rules": [
+      {
+        "rule_id": "cn_futures_csrc_12_and_cfa_clauses",
+        "title": "CSRC Notice [2025] No. 12 & CFA Mandatory Clauses (Dual-Track Reporting & Direct-Access HFT Ban)",
+        "legal_status": "regulator_guidance",
+        "direct_obligor": "Track A (Art. 8): FCM clients sign CFA Mandatory Clauses before order acceptance, report to FCM, and await FCM confirmation AFTER exchange feedback before trading. Track B (Art. 9): Direct-access non-FCM members and INE Overseas Special Non-Brokerage Participants (OSNBPs) report directly to the exchange and MUST await exchange confirmation before trading (even for non-HFT programmatic trading).",
+        "effective_date": "2025-10-09",
+        "no_uniform_public_hft_per_second_hard_number": true,
+        "direct_access_hft_prohibited": true,
+        "notes": "None of the six domestic futures venues publishes a single uniform public per-second HFT threshold equivalent to equities 300/sec. Under Art. 8, FCM clients must not commence live programmatic trading prior to FCM confirmation following exchange feedback. Under Art. 9, direct-access non-FCM members and INE OSNBPs are legally barred from HFT AND must still obtain required exchange confirmation prior to launching non-HFT programmatic trading.",
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-02-china-futures-programmatic-csrc-12-actual-control-fees/"
+        ]
+      },
+      {
+        "rule_id": "cn_futures_physical_isolation_and_20yr_test_records",
+        "title": "Futures System Physical Hardware Isolation & 20-Year Pre-Connection Test Archive",
+        "legal_status": "regulator_guidance",
+        "direct_obligor": "Futures Commission Merchants (FCMs) and programmatic futures traders (CSRC Notice [2025] No. 12 Arts. 16–18)",
+        "numeric_thresholds": {
+          "pre_connection_test_record_retention_min_years": 20
+        },
+        "engineering_hard_boundary": "FCM trading systems and client programmatic systems MUST NOT share physical hardware devices; co-resident virtual machines on the same physical host fail physical isolation.",
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-02-china-futures-programmatic-csrc-12-actual-control-fees/"
+        ]
+      },
+      {
+        "rule_id": "cn_futures_shfe_232_triggers_and_actual_control",
+        "title": "SHFE Notice 上期发〔2025〕232号 Reporting Triggers & 2026-10-20 Actual Control Account Rules",
+        "legal_status": "exchange_rule",
+        "direct_obligor": "Futures traders, actual control groups, and executing FCMs",
+        "effective_dates": {
+          "shfe_232_reporting_rules": "2025-10-09",
+          "shfe_232_legacy_cutoff_expired": "2026-04-09",
+          "shfe_actual_control_account_rules": "2026-10-20"
+        },
+        "four_independent_triggers": [
+          "Short-burst order/cancel frequency ('double-10'): >= 10 orders + cancellations per second occurring >= 10 times in a single trading day, aggregated across the Actual Control Account Group",
+          "Automated determination of core order elements and execution timing by computer program",
+          "Use of self-developed or customized programmatic trading software",
+          "Other circumstances designated by the exchange (falling below double-10 NEVER waives checking the remaining three independent prongs)"
+        ],
+        "numeric_thresholds": {
+          "double_ten_orders_plus_cancels_per_second_min_inclusive": 10,
+          "double_ten_daily_occurrences_min_inclusive": 10,
+          "double_ten_aggregation_scope": "Aggregated across the Actual Control Account Group"
+        },
+        "actual_control_evidence_split": "Under SHFE Actual Control Account Rules Arts. 5, 8, and 9 (eff. 2026-10-20), shared terminal fingerprint alone triggers an investigation into actual control; consistent trading behavior combined with same terminal OR funding nexus triggers direct designation.",
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-02-china-futures-programmatic-csrc-12-actual-control-fees/"
+        ]
+      },
+      {
+        "rule_id": "cn_futures_messaging_fees_vs_rebate_exclusion",
+        "title": "Tiered Messaging Fees (OTR) vs. HFT Fee-Rebate Exclusion",
+        "legal_status": "exchange_rule",
+        "direct_obligor": "Executing members and futures traders across the six venues",
+        "formula_notes": "Order-to-Trade Ratio (OTR) uses denominator max(N_fill, 1) to prevent zero-fill division errors; specified options contracts aggregate messages across strikes for the same underlying and contract month. Separate from messaging surcharges, CFFEX expressly excludes HFT trading from fee rebates.",
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-02-china-futures-programmatic-csrc-12-actual-control-fees/"
+        ]
+      },
+      {
+        "rule_id": "cn_futures_oct_2026_violation_handling_drafts",
+        "title": "October 2026 Exchange Violation Handling Rule Amendments (Consultation Drafts — NOT Yet Enacted)",
+        "legal_status": "draft_consultation",
+        "direct_obligor": "Pending final exchange adoption; monitor only",
+        "status_note": "As of 2026-12-06, the October 2026 exchange 《违规处理办法》 amendments remain in public consultation draft status and must NOT be coded as enacted sanctions until officially promulgated.",
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-02-china-futures-programmatic-csrc-12-actual-control-fees/"
+        ]
+      }
+    ]
+  },
+  "quant_private_funds_and_governance": {
+    "rules": [
+      {
+        "rule_id": "cn_pf_amac_art4_nav_state_machine",
+        "title": "AMAC Operational Guidelines Art. 4 — Private Securities Fund NAV Scale State Machine",
+        "legal_status": "self_regulatory_rule",
+        "direct_obligor": "Registered Chinese Mainland private securities investment fund managers",
+        "effective_dates": {
+          "amac_operational_guidelines": "2024-08-01",
+          "legacy_continuous_day_counting_anchor": "2025-01-01"
+        },
+        "numeric_thresholds": {
+          "initial_paid_in_min_cny": 10000000,
+          "prior_year_daily_avg_disclosure_threshold_cny": 10000000,
+          "disclosure_deadline_working_days": 5,
+          "subscription_halt_threshold_cny_exclusive": 5000000,
+          "pre_halt_consecutive_trading_days_below_5m": 60,
+          "post_halt_mandatory_liquidation_consecutive_trading_days_below_5m": 120
+        },
+        "state_transitions": [
+          "State 1 (Launch): Initial paid-in scale >= CNY 10,000,000.",
+          "State 2 (Disclosure Warning): Prior calendar-year daily average NAV < CNY 10,000,000 (and >= CNY 5,000,000) -> disclose to investors within 5 working days (once upon annual determination).",
+          "State 3 (Immediate Subscription Halt): Prior calendar-year daily average NAV < CNY 5,000,000 OR pre-halt NAV strictly < CNY 5,000,000 (exact CNY 5,000,000 does NOT count as below) for 60 consecutive trading days -> halt subscriptions immediately AND trigger a 5-working-day disclosure event (do not reset halt back to NORMAL merely because post-halt consecutive days < 60).",
+          "State 4 (Mandatory Liquidation): Track post-halt consecutive trading days strictly < CNY 5,000,000 in a SEPARATE counter from pre-halt days; reaching 120 consecutive trading days post-halt triggers mandatory liquidation."
+        ],
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-03-china-quant-private-fund-dma-20yr-records-order-233/"
+        ]
+      },
+      {
+        "rule_id": "cn_pf_amac_art15_art17_leverage_and_otc_derivatives",
+        "title": "AMAC Art. 15 Total Leverage & Art. 17 Separate OTC Derivatives Gates (TRS/DMA vs. OTC Options vs. Snowballs)",
+        "legal_status": "self_regulatory_rule",
+        "direct_obligor": "Registered Chinese Mainland private securities investment fund managers",
+        "numeric_thresholds": {
+          "standard_max_total_assets_to_nav_ratio": 2.0,
+          "tightened_max_total_assets_to_nav_ratio": 1.2,
+          "tightened_trigger_low_grade_credit_plus_illiquid_min_nav_ratio_exclusive": 0.2,
+          "art15_tightened_carveout_lookthrough_min_per_professional_investor_cny": 10000000,
+          "trs_dma_min_nav_cny": 10000000,
+          "equity_swap_min_margin_to_notional_ratio": 0.5,
+          "otc_options_min_nav_cny": 50000000,
+          "otc_options_max_margin_plus_premium_to_nav_ratio": 0.25,
+          "snowball_knock_in_out_max_notional_to_nav_ratio": 0.25,
+          "snowball_carveout_lookthrough_min_per_professional_investor_cny": 10000000
+        },
+        "scope_notes": "Art. 15 tightens total assets/NAV ceiling from 200% to 120% when AA-or-below credit bonds (excluding convertible bonds) plus illiquid assets exceed 20% of NAV, EXCEPT where ALL THREE cumulative conditions are satisfied simultaneously: (1) closed-end fund, (2) ALL investors are CSRC-qualified professional investors, AND (3) look-through investment >= CNY 10,000,000 per individual investor (failing any one prong restores the 120% cap; general 200% ceiling still applies). Art. 17 CNY 50M NAV gate for OTC options excludes commodity-only OTC options. Snowball 25% notional cap carries the same 3-prong closed-end / professional-investor / look-through >= CNY 10M carve-out.",
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-03-china-quant-private-fund-dma-20yr-records-order-233/"
+        ]
+      },
+      {
+        "rule_id": "cn_pf_lockup_stoploss_and_20yr_archive",
+        "title": "AMAC Lock-Up (Art. 7), Open-Ended Stop-Loss Restriction (Art. 24) & 20-Year Post-Liquidation Programmatic Archive (Art. 21)",
+        "legal_status": "self_regulatory_rule",
+        "direct_obligor": "Registered Chinese Mainland private securities investment fund managers",
+        "numeric_thresholds": {
+          "regular_investor_min_lockup_months_or_short_term_fee": 3,
+          "manager_and_employee_coinvestment_mandatory_min_lockup_months": 6,
+          "programmatic_fund_record_retention_min_years_from_liquidation_end": 20
+        },
+        "scope_notes": "Art. 24: Open-ended private securities funds in principle shall NOT set warning or stop-loss lines. Art. 21: Private funds primarily conducting programmatic trading must retain trading records and algorithm/strategy textual descriptions for at least 20 years from the END OF FUND LIQUIDATION (not from trade date).",
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-03-china-quant-private-fund-dma-20yr-records-order-233/"
+        ]
+      },
+      {
+        "rule_id": "cn_pf_order_233_and_foreign_wfoe_art14",
+        "title": "CSRC Order No. 233 Quarterly Look-Through Disclosure & AMAC Registration Measures Art. 8 / 12 / 14 (Foreign >=25% Order Routing Ban)",
+        "legal_status": "agency_regulation",
+        "direct_obligor": "Private fund managers, custodians, and foreign-invested onshore private securities managers (>= 25% foreign equity)",
+        "effective_dates": {
+          "csrc_order_233_and_amac_disclosure_rules": "2026-09-01"
+        },
+        "numeric_thresholds": {
+          "manager_min_full_time_staff": 5,
+          "foreign_owned_onshore_decision_threshold_ratio": 0.25
+        },
+        "governance_rules": [
+          "CSRC Order No. 233 (departmental rule, eff. 2026-09-01) & AMAC Disclosure Rules mandate standardized quarterly look-through disclosures.",
+          "AMAC Registration Measures Art. 12 enforces CCO independence; the legacy '<= 1/2 executive' rule was repealed by Art. 83.",
+          "AMAC Registration Measures Art. 14: Onshore private securities managers with >= 25% foreign ownership must make independent investment decisions onshore and in principle may NOT transmit onshore securities/futures trading orders via overseas entities or overseas systems."
+        ],
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-03-china-quant-private-fund-dma-20yr-records-order-233/"
+        ]
+      }
+    ]
+  },
+  "alt_data_ip_hiring_and_criminal_redlines": {
+    "rules": [
+      {
+        "rule_id": "cn_alt_data_headcount_and_onshore_sharing",
+        "title": "Alternative Data Deduplicated Natural-Person Counting, Onshore Sharing & Anti-Unfair Competition Art. 13",
+        "legal_status": "statutory",
+        "direct_obligor": "Data handlers procuring, sharing, scraping, or transferring Mainland datasets",
+        "effective_dates": {
+          "revised_anti_unfair_competition_law_art_13": "2025-10-15"
+        },
+        "rules": [
+          "Under CAC Order No. 16, outbound personal-information thresholds count DEDUPLICATED natural persons since Jan 1 of the current year—NEVER raw transaction/event row counts.",
+          "Onshore third-party data sharing must separately clear PIPL Arts. 13, 23, and 55 and State Council Order No. 790 Art. 12.",
+          "Commercial web scraping of protected data is additionally policed under Revised Anti-Unfair Competition Law Art. 13 (eff. 2025-10-15)."
+        ],
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-04-china-alt-data-mnpi-market-feeds-outbound-headcount/"
+        ]
+      },
+      {
+        "rule_id": "cn_ip_hiring_and_noncompete_gates",
+        "title": "Trade Secrets (SAMR Order No. 126), AMAC 2026 Investment Manager Hiring Slots & Non-Compete Termination Trigger",
+        "legal_status": "agency_regulation",
+        "direct_obligor": "Quantitative fund employers, HR/compliance teams, and departing/incoming researchers & PMs",
+        "effective_dates": {
+          "spc_labor_interpretation_ii_arts_13_15": "2025-09-01",
+          "samr_order_126_art_5_trade_secrets": "2026-06-01"
+        },
+        "numeric_thresholds": {
+          "amac_2026_art11_slots_months": [6, 18, 24],
+          "noncompete_employer_unpaid_compensation_termination_months": 3
+        },
+        "scope_notes": "SAMR Order No. 126 Art. 5 (eff. 2026-06-01) expressly lists algorithms, data, programs, and code as protectable technical information. AMAC 2026 Investment Manager Registration Rules Art. 11(6)-(9) contain distinct 24-month, 18-month, frequent job-hopping, and 6-month clauses—never collapse them into one cooling-off figure. Under SPC Labor Interpretation (I) Arts. 36 & 38, 3 consecutive months of employer-fault unpaid non-compete compensation entitles the employee to request judicial termination; employers may not withhold wages or separation certificates over code handover.",
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-05-quant-code-trade-secrets-hiring-registration-noncompete/"
+        ]
+      },
+      {
+        "rule_id": "cn_rat_trading_statute_split",
+        "title": "Statute-Specific Unpublicized-Information ('Rat Trading') Penalty Split & Criminal Law Amendment (XII)",
+        "legal_status": "statutory",
+        "direct_obligor": "Public/private fund managers, securities firms, custodians, IT/DBA/ops personnel, and researchers",
+        "penalty_split": {
+          "securities_law_arts_54_191": "Disgorgement + 1x to 10x fine (if no gain or gain < CNY 500,000: CNY 500,000 to CNY 5,000,000)",
+          "fund_law_arts_20_123": "Disgorgement + 1x to 5x fine (if no gain or gain < CNY 1,000,000: CNY 100,000 to CNY 1,000,000); double penalty on responsible officers CNY 30,000 to CNY 300,000",
+          "private_fund_regs_arts_30_55": "Disgorgement + 1x to 5x fine (if no gain or gain < CNY 1,000,000: CNY 100,000 to CNY 1,000,000); responsible officers CNY 30,000 to CNY 300,000",
+          "criminal_law_art_180_4_fashi_2019_10": "Pure illegal-gain dollar pathway: Serious >= CNY 1,000,000 (<= 5 yrs + 1x-5x fine); Especially serious >= CNY 10,000,000 (5-10 yrs + 1x-5x fine). Non-gain / aggravated / frequency pathways (Fa Shi [2019] No. 10 Arts. 5-9): also triggered by >= CNY 500,000 gain / >= CNY 5,000,000 securities trade volume / >= CNY 1,000,000 futures margin with aggravating factors, OR >= 3 violations within 2 years, OR tipping >= 3 persons (falling below CNY 1M gain NEVER automatically clears criminal risk)."
+        },
+        "critical_proof_notes": "Convergent trading is an investigative clue, NEVER an automatic legal presumption—all 4 elements (duty access, obtaining/using unpublicized info, trade nexus, no lawful justification) must be proven; conversely, unauthorized DISCLOSURE alone is independently sanctionable even with zero convergent trading. Criminal Law Amendment (XII) (eff. 2024-03-01) extends existing offenses to private firms with strict actor splits: Art. 165 (directors/supervisors/senior officers), Art. 166 (staff), Art. 169 (directly responsible supervisors).",
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-06-china-quant-rat-trading-it-manipulation-managed-accounts/"
+        ]
+      },
+      {
+        "rule_id": "cn_csrc_2026_12_04_unpublicized_info_draft",
+        "title": "CSRC 2026-12-04 Consultation Draft on Unpublicized-Information Administrative Penalties (Factor Parameters & Algo Logic — NOT Yet Enacted)",
+        "legal_status": "draft_consultation",
+        "direct_obligor": "Pending final CSRC promulgation; monitor only (proposes covering factor model parameters, algorithmic trading logic, and risk-control thresholds)",
+        "consultation_date": "2026-12-04",
+        "status_note": "Consultation draft only as of 2026-12-06; classify factor parameters and algo logic as high-sensitivity internal controls while re-verifying against final enacted text upon release.",
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-06-china-quant-rat-trading-it-manipulation-managed-accounts/"
+        ]
+      },
+      {
+        "rule_id": "cn_algo_emergency_vs_manipulation_and_personal_trading_gate",
+        "title": "Runaway-Algo Emergency Priority vs. Manipulation Elements & 3-Step Personal Trading Gate",
+        "legal_status": "statutory",
+        "direct_obligor": "Programmatic traders, executing brokers/FCMs, employees, and software licensors",
+        "rules": [
+          "Runaway algo / technical failure FIRST triggers mandatory emergency stop, cancel, and timely reporting (Securities Programmatic Rule Art. 15 / Futures Programmatic Rule Art. 28).",
+          "Administrative manipulation (Securities Law Art. 55 / Futures & Derivatives Law Art. 12) requires statutory manipulative conduct + affecting or intending to affect price/volume; criminal manipulation (Criminal Law Art. 182) strictly requires ACTUAL price/volume impact AND 'serious circumstances'.",
+          "Personal own-capital quant trading must sequentially clear 3 gates: (1) statutory status & instrument bans (Securities Law Art. 40 equities ban; Futures & Derivatives Law Art. 53 futures ban); (2) employer 3-field controls (account registration incl. public-fund substantive 'related parties' extending beyond relatives, pre-clearance, restricted list); and (3) external-operation redlines (account control, recurring fees, pooled funds, or specific security/timing signals—CSRC Notice [2020] No. 66 looks through SaaS disclaimers to actual software functionality; Criminal Law Art. 225 illegal business operations)."
+        ],
+        "source_verified_date": "2026-12-06",
+        "canonical_guide_urls": [
+          "https://lumarkadvisory.com/zh/insights/qntcn-06-china-quant-rat-trading-it-manipulation-managed-accounts/"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "dataset_id": "lumark.quant.apac-and-cross-border-quant-rules.v1",
+  "title": "APAC Core Venues (India, South Korea, Japan, Hong Kong SAR, Singapore) & Cross-Border Quant Rules (Alt-Data 28 CFR Part 202, FX/NDF, Offshore Crypto Derivatives & China-Origin R&D Hub)",
+  "jurisdictions": [
+    "India (RBI / SEBI / NSE)",
+    "South Korea (FSC / FSS / KRX)",
+    "Japan (FSA / FIEA)",
+    "Hong Kong SAR, China (SFC / HKEX)",
+    "Singapore (MAS / SGX)",
+    "Dubai, UAE (VARA) & Cayman Islands (CIMA)",
+    "Cross-Border U.S. DOJ / CFTC / OFAC & Chinese Mainland R&D Hub"
+  ],
+  "publisher": "Lumark Advisory | 灼铭咨询",
+  "defaults": {
+    "source_verified_date": "2026-12-06",
+    "repo_rechecked_date": "2026-12-18",
+    "canonical_guide_urls": [
+      "https://lumarkadvisory.com/en/insights/qntgl-04-apac-quant-india-sebi-korea-nsds-japan-hft-hk-sgx/"
+    ]
+  },
+  "inheritance_policy": "Every rule object directly declares source_verified_date, canonical_guide_urls, direct_obligor, and legal_status. Unit convention: numeric keys suffixed '_ratio' are direct decimal multipliers (e.g., 0.0002 = 0.02%), whereas keys suffixed '_pct' store percentage figures (e.g., 0.1 = 0.1%, 10.0 = 10%, 50.0 = 50%). Jurisdictions such as Hong Kong SAR, China apply their respective legal and financial-regulatory frameworks and are never classified as sovereign countries.",
+  "apac_core_venues": [
+    {
+      "rule_id": "in_rbi_fx_exposure_and_sebi_nse_controls",
+      "title": "India: RBI USD 5M Contracted Underlying Exposure, SEBI Retail vs. Institutional Algo Split & NSE/SURV/77779",
+      "legal_status": "agency_regulation",
+      "direct_obligor": "Market participants trading INR exchange-traded currency derivatives (RBI); trading members & retail algo brokers (SEBI/NSE)",
+      "effective_dates": {
+        "sebi_retail_algo_framework": "2026-04-01",
+        "nse_surv_77779_futeq_intraday": "2026-12-07"
+      },
+      "numeric_thresholds": {
+        "rbi_prior_proof_waiver_max_inclusive_usd": 5000000,
+        "sebi_retail_algo_id_max_orders_per_second": 10,
+        "nse_surv_77779_no_15min_cure_after_ist": "14:45"
+      },
+      "critical_distinctions": [
+        "RBI Part A §§ 3.3-3.4: Aggregate position <= USD 5,000,000 (inclusive) across ALL exchanges and INR pairs waives PRIOR documentary proof ONLY—valid unhedged contracted underlying exposure is STILL legally mandatory. Positions > USD 5,000,000 require designated AD Cat-I bank/custodian verification plus EOD and intraday peak exchange reporting.",
+        "SEBI's 2026-04-01 static IP / <= 10 orders/sec Algo ID framework governs RETAIL algo APIs and is strictly separate from institutional algo approvals and NSE Type III half-yearly trading-member system audits.",
+        "NSE/SURV/77779 (eff. 2026-12-07) runs per-index FutEq intraday monitoring with no 15-minute cure window after 14:45 IST and no snapshots during CAS equilibrium."
+      ],
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-04-apac-quant-india-sebi-korea-nsds-japan-hft-hk-sgx/",
+        "https://lumarkadvisory.com/zh/insights/qntgl-04-apac-quant-india-sebi-korea-nsds-japan-hft-hk-sgx/"
+      ]
+    },
+    {
+      "rule_id": "in_sebi_nov_2026_fpi_adf_repeal_draft",
+      "title": "India: SEBI November 2026 FPI Additional Disclosure Framework (ADF) Repeal Paper (Consultation Draft — NOT Yet Enacted)",
+      "legal_status": "draft_consultation",
+      "direct_obligor": "Pending final SEBI action; FPIs must continue complying with existing granular disclosure rules until formally amended",
+      "status_note": "Consultation paper only as of 2026-12-06; monitor for final circular before modifying FPI concentration surveillance.",
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-04-apac-quant-india-sebi-korea-nsds-japan-hft-hk-sgx/"
+      ]
+    },
+    {
+      "rule_id": "kr_short_selling_nsds_and_art_208_7",
+      "title": "South Korea: Post-2025-03-31 Short Selling, Daily NSDS (Incl. Zero-Trade Days) vs. Art. 208-7 Pre-Borrowed Exemption & Borrowing Cap",
+      "legal_status": "statutory",
+      "direct_obligor": "Institutional short sellers (position holders) and executing Korean brokers",
+      "effective_dates": {
+        "fss_irc_abolished_lei_onboarding": "2023-12-14",
+        "short_selling_resumption_and_nsds": "2025-03-31"
+      },
+      "numeric_thresholds": {
+        "nsds_reporting_deadline_business_days": 2,
+        "stock_borrowing_max_days_per_loan": 90,
+        "stock_borrowing_max_cumulative_months": 12
+      },
+      "critical_distinctions": [
+        "Standard institutional path requires intraday real-time balance blocking AND T+2 business-day security-by-security KRX NSDS reporting EVERY business day—including zero-trade / no-change days.",
+        "Alternative pathway under Enforcement Decree Art. 208-7 (pre-borrowed shares credited to account prior to order placement, backed by credited-quantity audit, timestamps, written internal controls, and broker verification) is exempt from item (d) NSDS reporting.",
+        "Short-sale stock borrowing is capped at <= 90 days per loan AND <= 12 months cumulative."
+      ],
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-04-apac-quant-india-sebi-korea-nsds-japan-hft-hk-sgx/"
+      ]
+    },
+    {
+      "rule_id": "jp_fiea_hst_three_prong_test",
+      "title": "Japan: FIEA High-Speed Trading (HST) Cumulative 3-Prong Test & FIBO Branching",
+      "legal_status": "statutory",
+      "direct_obligor": "Entities conducting High-Speed Trading on Japanese venues (registration or notification with Japan FSA)",
+      "logic": "AND",
+      "three_cumulative_prongs": [
+        "1. Automated algorithmic order decisions by electronic data processing system",
+        "2. Proximity of the DECISION-MAKING facility (not merely an order relay) to the trading venue",
+        "3. Measures adopted to avoid competition with other market participants in information transmission"
+      ],
+      "fibo_branching": "All 3 prongs must be satisfied to trigger HST status. Licensed Type I FIBOs follow a notification path under statutory conditions, whereas specified Type II FIBOs without Type I / Investment Management registration require registration amendment.",
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-04-apac-quant-india-sebi-korea-nsds-japan-hft-hk-sgx/"
+      ]
+    },
+    {
+      "rule_id": "hk_sfc_schedule7_cap571aj_and_va_licensing",
+      "title": "Hong Kong SAR, China: SFC Schedule 7, Cap. 571AJ Short Position Threshold (Excluding A-Shares), Stamp Duty & Type 9 / VATP Rules",
+      "legal_status": "statutory",
+      "direct_obligor": "SFC Schedule 7 binds licensed/registered intermediaries (DMA pass-through); Cap. 571AJ weekly short position reporting binds the position holder directly; Type 9 binds external asset managers",
+      "numeric_thresholds": {
+        "cap571aj_specified_shares_ratio_of_hk_class_market_cap": 0.0002,
+        "cap571aj_specified_shares_and_cis_cap_hkd": 30000000,
+        "cap571aj_weekly_filing_deadline_business_days": 2,
+        "standard_equity_stamp_duty_per_side_pct": 0.1,
+        "sfc_type_9_min_responsible_officers": 2,
+        "sfc_type_9_va_gav_trigger_min_inclusive_pct": 10.0
+      },
+      "critical_distinctions": [
+        "Cap. 571AJ specified shares threshold = min(0.02% x specified HKEX share-class market cap, HKD 30,000,000). For A+H dual-listed issuers, EXCLUDE non-HKEX A-shares from the denominator; CIS uses fixed HKD 30,000,000. Contingency daily reporting applies if invoked by SFC.",
+        "Separate universal ETF unit stamp duty exemption from registered market-maker hedging relief (standard cash equity stamp duty is 0.1% per side).",
+        "SFC licensed VATP perpetual contracts framework is expressly restricted EXCLUSIVELY to professional investors; Type 9 virtual asset additional terms trigger via stated investment objective OR intended allocation >= 10% GAV."
+      ],
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-04-apac-quant-india-sebi-korea-nsds-japan-hft-hk-sgx/",
+        "https://lumarkadvisory.com/en/insights/qntgl-05-global-quant-tax-871m-864b2-safe-harbor-prop-vs-fund/",
+        "https://lumarkadvisory.com/en/insights/qntgl-06-global-alt-data-mnpi-fx-code-offshore-crypto-venues/"
+      ]
+    },
+    {
+      "rule_id": "sg_short_selling_three_tracks_and_mas_licensing",
+      "title": "Singapore: Three-Track Short Selling (Marking / SGX-ST 4.10 / MAS SPRS), Post-RFMC LFMC & Payment-Token Derivatives",
+      "legal_status": "statutory",
+      "direct_obligor": "SGX-ST Rule 4.10 & Rule 4.3.2 bind trading members (DMA pass-through); MAS SPRS weekly short reporting binds the position holder directly; MAS CMS/LFMC binds external asset managers",
+      "effective_dates": {
+        "mas_rfmc_framework_repealed": "2024-08-01"
+      },
+      "numeric_thresholds": {
+        "mas_sprs_ratio_of_issued_shares_or_units": 0.002,
+        "mas_sprs_cap_sgd_equivalent": 2000000,
+        "mas_sprs_weekly_filing_deadline_business_days": 2
+      },
+      "critical_distinctions": [
+        "Three distinct short-selling controls: (1) pre-order short-sell marking; (2) SGX-ST Rule 4.10 & Rule 4.3.2 member pre-trade & immediate DMA kill-switch rules; (3) position-holder weekly MAS SPRS reporting at >= min(0.2% issued shares/units, SGD 2,000,000 equivalent) within 2 business days.",
+        "MAS repealed the RFMC regime on 2024-08-01; external fund managers license under CMS/LFMC (pure 100% own-capital prop trading generally sits outside fund management licensing).",
+        "For derivatives referencing solely payment tokens, regulation turns on listing on an Approved Exchange (RMO status alone does not establish regulation under that framework)."
+      ],
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-04-apac-quant-india-sebi-korea-nsds-japan-hft-hk-sgx/",
+        "https://lumarkadvisory.com/en/insights/qntgl-05-global-quant-tax-871m-864b2-safe-harbor-prop-vs-fund/",
+        "https://lumarkadvisory.com/en/insights/qntgl-06-global-alt-data-mnpi-fx-code-offshore-crypto-venues/"
+      ]
+    }
+  ],
+  "cross_border_alt_data_fx_crypto_and_china_origin_rd": [
+    {
+      "rule_id": "global_alt_data_doj_part202_procurement",
+      "title": "Global Alternative Data Procurement: MNPI Provenance & U.S. DOJ 28 CFR Part 202 Look-Through",
+      "legal_status": "agency_regulation",
+      "direct_obligor": "U.S. Persons (§ 202.256) including U.S. data vendors & U.S. officers (§ 202.305 knowing direction), plus foreign third-country buyers under § 202.302(a) contractual clauses",
+      "effective_dates": {
+        "doj_part_202_core_rules": "2025-04-08",
+        "doj_part_202_subpart_j_and_1103_1104": "2025-10-06"
+      },
+      "numeric_thresholds": {
+        "govt_related_data_202_222_threshold": 0,
+        "personal_financial_rolling_12m_exclusive_us_persons": 10000,
+        "personal_health_rolling_12m_exclusive_us_persons": 10000,
+        "precise_geolocation_1000m_rolling_12m_exclusive_us_devices": 1000,
+        "biometric_rolling_12m_exclusive_us_persons": 1000,
+        "doj_reporting_window_days_202_302b_and_1104": 14,
+        "recordkeeping_min_years_202_1101": 10
+      },
+      "dual_14_day_reporting_clocks": [
+        {
+          "citation": "28 CFR § 202.302(b)",
+          "obligor": "Applicable U.S. Person",
+          "trigger_event": "Obtaining knowledge of any KNOWN OR SUSPECTED violation of the § 202.302(a) contractual onward data-brokerage restriction by a foreign counterparty",
+          "clock_start_rule": "14 calendar days from first learning of a known OR suspected violation (if suspected Monday and confirmed Friday, the 14-day clock starts Monday—never delay until confirmation)."
+        },
+        {
+          "citation": "28 CFR § 202.1104",
+          "obligor": "Applicable U.S. Person",
+          "trigger_event": "Actively rejecting an offer to engage in a prohibited data-brokerage transaction (includes automated software/system rejection of a prohibited offer; excludes ordinary commercial non-deals or unrelated procurement declinations)",
+          "clock_start_rule": "14 calendar days from the active rejection date."
+        }
+      ],
+      "critical_distinctions": [
+        "Check § 202.222 ZERO-THRESHOLD government-related data FIRST (geofenced § 202.242 precise geolocation OR sensitive personal data marketed as linked/linkable to current/recent U.S. government employees, contractors, or former senior officials—even 1 U.S. contractor enters review before bulk checks).",
+        "Under § 202.206, de-identified, pseudonymized, anonymized, or encrypted bulk U.S. sensitive personal data REMAINS COVERED; truly non-personal aggregate / public-information exclusions sit under § 202.249(b) (separate from § 202.502 informational materials).",
+        "Under U.S. regulatory definitions (§§ 202.208 & 202.601), a foreign entity organized or principally doing business in Hong Kong SAR, China triggers § 202.211(a)(1) directly, whereas Singapore/Cayman entities are checked for >= 50% ownership (§ 202.211(a)(2)), employee/contractor ties, primary residence, and DOJ designation.",
+        "§ 202.302(a) onward-transfer clause specifically bars onward covered DATA BROKERAGE (any blanket ban on outsourced/remote access is an optional contractual add-on); track both separate 14-day DOJ clocks in dual_14_day_reporting_clocks (§ 202.302(b) upon knowledge of known OR suspected breach; § 202.1104 upon actively rejecting a prohibited offer, including automated rejections)."
+      ],
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-06-global-alt-data-mnpi-fx-code-offshore-crypto-venues/",
+        "https://lumarkadvisory.com/zh/insights/qntgl-06-global-alt-data-mnpi-fx-code-offshore-crypto-venues/"
+      ]
+    },
+    {
+      "rule_id": "global_fx_spot_vs_ndf_bifurcation",
+      "title": "Spot FX vs. Cash-Settled NDF Swap Bifurcation (CFTC / EMIR & Separate IM/VM)",
+      "legal_status": "agency_regulation",
+      "direct_obligor": "NDF Swap Dealers (SDR reporting, § 45.6(d)(2) enumerated-entity LEI renewal, IM/VM collection) & buy-side financial end users (independent VM under § 23.153, non-SD LEI & § 45.2 records)",
+      "critical_distinctions": [
+        "Institutional bona fide deliverable OTC Spot FX is NOT a CFTC Swap and does not trigger blanket direct CFTC anti-manipulation jurisdiction solely from a U.S. nexus (verify independent statutory hooks: covered derivatives, benchmarks/fixings, regulated venues, or CEA § 2(c) retail forex).",
+        "Cash-settled NDFs are excluded from the 2012 U.S. Treasury FX exemption and regulated in FULL as CFTC Swaps (plus EU/UK EMIR OTC derivatives). NEVER bundle Initial Margin (17 CFR § 23.152, MSE/AANA-gated) and Variation Margin (§ 23.153, applies independently to financial end users) behind one AANA check.",
+        "Separate ordinary non-SD buy-side LEI maintenance from 17 CFR § 45.6(d)(2) statutory LEI renewal (which binds enumerated entities: SD/MSP/SEF/DCM/DCO/SDR)."
+      ],
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-06-global-alt-data-mnpi-fx-code-offshore-crypto-venues/"
+      ]
+    },
+    {
+      "rule_id": "global_fx_global_code_voluntary",
+      "title": "GFXC FX Global Code (December 2024 Edition — Voluntary Market Best Practice)",
+      "legal_status": "voluntary_code",
+      "direct_obligor": "Voluntary adoption; binding contractual obligations arise ONLY where specific counterparties bilaterally incorporate Statements of Commitment (SoCs) or disclosure terms",
+      "key_principles": [
+        "Principle 17 (Last Look): requires transparent upfront disclosure of whether Last Look is used and whether price checks are symmetric or asymmetric (does not mandate symmetry when disclosed); prohibits trading/hedging on client request info during the hold window while separately addressing qualifying, transparently disclosed cover-and-deal arrangements.",
+        "Principle 11 (Pre-Hedging): permitted for principals only for genuine risk management expected to benefit client liquidity without disadvantaging the client or distorting prices, paired with transparent disclosure.",
+        "Principles 19-22: enforce information segregation between client flow telemetry and proprietary alpha models."
+      ],
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-06-global-alt-data-mnpi-fx-code-offshore-crypto-venues/"
+      ]
+    },
+    {
+      "rule_id": "offshore_crypto_perpetuals_and_ofac_recordkeeping",
+      "title": "Offshore Crypto Perpetuals Product-First Gate, Cayman SPC Legal Personality & OFAC 31 CFR § 501.601",
+      "legal_status": "agency_regulation",
+      "direct_obligor": "Derivatives venues, investment firms, funds, and persons engaging in transactions subject to 31 CFR Chapter V",
+      "effective_dates": {
+        "ofac_10yr_recordkeeping_31_cfr_501_601": "2025-03-12",
+        "uk_fca_retail_qualifying_cetns_allowed": "2025-10-08"
+      },
+      "numeric_thresholds": {
+        "dubai_vara_etd_retail_max_leverage_ratio": 5.0,
+        "dubai_vara_etd_retail_min_initial_margin_pct": 20.0,
+        "ofac_recordkeeping_min_years": 10
+      },
+      "critical_distinctions": [
+        "Product-first iron rule: a spot crypto license NEVER automatically covers perpetuals or derivatives. In the EU, test (1) MiFID II financial instrument first, then (2) whether contract terms fit the retail CFD product intervention definition (MiCA spot CASP never covers derivatives).",
+        "UK FCA permits retail access to qualifying Official List / UK RIE cETNs from 2025-10-08, while the UK retail crypto derivatives ban continues in force.",
+        "Dubai VARA covers mainland Dubai and Dubai free zones EXCLUDING DIFC (ADGM/FSRA sits in Abu Dhabi); VARA's authorized ETD framework includes a retail branch capped at 5:1 leverage / 20% minimum initial margin (margin trading governed separately).",
+        "Cayman Companies Act (2026 Revision) § 216(2): an SPC is a SINGLE legal entity and individual SPs lack separate legal personality—use a standalone company if a counterparty requires an independent legal person, or contract as the SPC acting on behalf of the relevant SP.",
+        "OFAC multi-hop exposure is not an automatic statutory block: investigate indirect exposure, document disposition, and block/reject where the applicable sanctions program requires; retain records under 31 CFR § 501.601 for 10 years (or entire blocking period + 10 years after unblocking)."
+      ],
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/en/insights/qntgl-06-global-alt-data-mnpi-fx-code-offshore-crypto-venues/"
+      ]
+    },
+    {
+      "rule_id": "cn_origin_rd_hub_notices_28_42_vat_pe_stock_connect",
+      "title": "China-Origin Offshore Quant Team & Mainland R&D Hub: Notices 28 & 42, 2026 VAT 36-Month Window, Cayman-HK PE & Stock Connect Tax",
+      "legal_status": "regulator_guidance",
+      "direct_obligor": "Chinese Mainland R&D subsidiaries, onshore IT/intermediary service providers, controlling onshore entities of ABS tokens, offshore funds/managers, and PRC tax-resident founders",
+      "source_language_note": "Compiled from lumarkadvisory.com Chinese-language-only companion guide (qntgl-07).",
+      "effective_dates": {
+        "china_2026_vat_law_and_impl_regs": "2026-01-01",
+        "pboc_notice_42_and_csrc_notice_1": "2026-02-06",
+        "csrc_notice_28_two_year_campaign_start": "2026-05-22",
+        "stock_connect_individual_gain_iit_exemption_expiry": "2027-12-31"
+      },
+      "numeric_thresholds": {
+        "vat_zero_rate_filing_deadline_months": 36,
+        "vat_voluntary_waiver_lockin_months": 36,
+        "vat_standard_rd_service_rate_pct": 6.0,
+        "mainland_hk_dta_service_pe_days_in_12m_exclusive": 183,
+        "individual_offshore_stock_gain_schedular_iit_rate_pct": 20.0,
+        "founder_offshore_equity_prc_real_estate_lookback_calendar_months": 36,
+        "founder_offshore_equity_prc_real_estate_min_inclusive_pct": 50.0
+      },
+      "critical_distinctions": [
+        "Bifurcate CSRC Notice [2026] No. 28 (2026-2028 campaign banning Mainland website/trading-software/ops/support for unlicensed cross-border securities/futures/fund business) from PBOC Notice [2026] No. 42 (repeals 2021 No. 237; Items (6) & (15) impose independent internal-control & approval/filing verification duties on Mainland IT/intermediaries for offshore debt/onshore-equity RWA—having 100% offshore clients does NOT auto-exempt!).",
+        "CSRC Notice [2026] No. 1 prior filing applies strictly to offshore ABS tokens backed by onshore asset cash flows (filed by the controlling onshore entity); Fa Shi [2019] No. 1 covers stablecoin FX netting / illegal FX trading & payment settlement (NOT compliant onshore asset management).",
+        "Under 2026 VAT Law Art. 4(4), Impl. Regs Arts. 9 & 49, and MOF/STA Announcement 2026 No. 11 (applicable to transactions on/after 2026-01-01): separate (1) document/FX collection, (2) COMPLETING the refund/exemption filing within 36 months of the tax obligation date (having collected documents without submitting the filing does NOT satisfy the deadline), (3) exceeding 36 months without filing triggers deemed domestic sale (视同向境内销售), (4) voluntary waiver of zero-rating locks for 36 months, and (5) legacy transactions on or before 2025-12-31 follow prior rules rather than 2026 No. 11's >36-month deemed-domestic-sale consequence.",
+        "Cayman Fund + Hong Kong SAR Manager + Mainland R&D PE sequence: verify income recipient, legal form, habitual management/control in Hong Kong SAR (Mainland-HK DTA Art. 4(1)(2)), and HK CoR availability FIRST (appointing an HK manager neither automatically grants nor precludes HK tax residency). Only after confirming DTA ineligibility does the Cayman fund fall into PRC domestic PE law (China-Cayman TIEA is not a comprehensive DTA).",
+        "Under MOF/STA Announcement 2020 No. 3 Art. 1(7), offshore stock gains are taxed separately at 20% (Property Transfer) while PRC tax residents with onshore comprehensive income may file jointly on Annual Self-Filing Form B; for founder offshore equity transfers, if at ANY point during the 36 consecutive calendar months prior to transfer >= 50% (inclusive, 50%以上) of the investee entity/organization's asset fair value derived directly or indirectly from PRC real estate, the gain is PRC-SOURCE income (this determines income source rather than final tax liability alone); Stock Connect individual HK-stock gain exemption runs through 2027-12-31."
+      ],
+      "upcoming_deadline": "2027-12-31",
+      "source_verified_date": "2026-12-06",
+      "canonical_guide_urls": [
+        "https://lumarkadvisory.com/zh/insights/qntgl-07-china-origin-global-quant-rd-hub-notice-28-42-vat-pe/"
+      ]
+    }
+  ]
+}
